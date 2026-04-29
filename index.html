@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Harvey</title>
+    <style>
+        :root {
+            --primary-pink: #ff4d6d;
+            --soft-white: #fff0f3;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--soft-white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Container Utama */
+        #web-container {
+            text-align: center;
+            position: relative;
+            width: 90%; /* Menggunakan persen agar tidak melebar keluar layar HP */
+            max-width: 500px;
+            margin: auto;
+        }
+
+        /* Animasi Buket Mawar */
+        .bouquet-wrapper {
+            width: 100%; /* Gambar akan mengikuti lebar container */
+            max-width: 280px; /* Tapi tidak akan lebih besar dari 280px */
+            height: auto;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+        }
+
+        .bouquet-wrapper img {
+            width: 300px; /* Ukuran buket */
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+        }
+
+        .bouquet-wrapper.zoom {
+            transform: scale(2) translateY(-20px);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Teks & Pesan */
+        .content {
+            margin-top: 20px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease;
+        }
+
+        .content.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h1 { color: var(--primary-pink); font-size: 1.8rem; }
+        p { color: #590d22; font-size: 1.1rem; line-height: 1.6; padding: 0 20px; }
+
+        /* Tombol Interaktif */
+        .btn {
+            background-color: var(--primary-pink);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 4px 10px rgba(255, 77, 109, 0.3);
+            transition: 0.3s;
+        }
+
+        .btn:hover { background-color: #ff758f; transform: scale(1.05); }
+
+        /* Kelopak Bunga Berjatuhan */
+        .petal {
+            position: absolute;
+            background-color: #ff4d6d;
+            border-radius: 150% 0 150% 0;
+            opacity: 0.7;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="web-container">
+        <!-- Step 1: Buket Bunga -->
+        <div id="step1">
+            <div class="bouquet-wrapper" onclick="startConfession()">
+                <!-- Ganti URL ini dengan foto mawar HD favoritmu jika ingin -->
+                <img src="bouquet.png" alt="This Rose Just For You">
+            </div>
+            <div class="content visible">
+                <h1>Harvey Kesayanganku...</h1>
+                <p>Ada sesuatu yang ingin aku nyatakan ke kamu. Ketuk bunganya yaa!</p>
+            </div>
+        </div>
+
+        <!-- Step 2: Pesan Interaktif -->
+        <div id="step2" style="display: none;">
+            <div class="content" id="final-message">
+                <h1>Harvey,</h1>
+                <p id="typed-text"></p>
+                <div id="buttons" style="display: none;">
+                    <button class="btn" onclick="celebrate()">Yes, I,m ready to accept you in my life 🤍</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function startConfession() {
+            const bouquet = document.querySelector('.bouquet-wrapper');
+            const step1 = document.getElementById('step1');
+            const step2 = document.getElementById('step2');
+            
+            // Efek Zoom In
+            bouquet.classList.add('zoom');
+            
+            setTimeout(() => {
+                step1.style.display = 'none';
+                step2.style.display = 'block';
+                
+                setTimeout(() => {
+                    document.getElementById('final-message').classList.add('visible');
+                    typeWriter();
+                }, 100);
+            }, 800);
+        }
+
+        const message = "Dari cara perkenalan kita di awal kita bertemu, mungkin itu adalah bentuk perkenalan yang paling berkesan dihidupku selama ini. Selama aku mengenal kamu aku tertarik dengan bagaimana kamu menjalani hidup, aku merasa ada banyak hal yang sama diantara kita yang membuat aku merasa nyaman dan bisa menerima kamu seutuhnya. Aku tidak mau juga hubungan kita berakhir menjadi abu-abu atau hanya sekedar dekat tapi tanpa status yang berakhir sia-sia. Jadi, will you stay with me forever? my boo 🫶🏽";
+        let i = 0;
+
+        function typeWriter() {
+            if (i < message.length) {
+                document.getElementById("typed-text").innerHTML += message.charAt(i);
+                i++;
+                setTimeout(typeWriter, 50);
+            } else {
+                document.getElementById('buttons').style.display = 'block';
+            }
+        }
+
+        function celebrate() {
+            // Membuat efek kelopak bunga berjatuhan
+            for (let i = 0; i < 50; i++) {
+                createPetal();
+            }
+            alert("Mulai sekarang kita resmi untuk bersama. Kamu punya aku, aku punya kamu dan kita saling melengkapi.");
+        }
+
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.width = Math.random() * 15 + 10 + 'px';
+            petal.style.height = petal.style.width;
+            petal.style.animationDuration = Math.random() * 3 + 2 + 's';
+            petal.style.delay = Math.random() * 2 + 's';
+            document.body.appendChild(petal);
+        }
+    </script>
+</body>
+</html>
